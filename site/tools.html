@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShiftLedger MCP tools</title><link rel="stylesheet" href="style.css"></head><body>
+<header><nav><a href="index.html">ShiftLedger</a><a href="tools.html">MCP tools</a><a href="install.html">Install</a></nav>
+<p class="kicker">Best app with Atlassian MCP</p><h1>Four tools. One question.</h1>
+<p class="lede">ShiftLedger exposes an MCP server from a Forge app through the <code>rovo:mcp</code> module. Three tools only read. One writes, and only when a person explicitly asks it to.</p></header>
+<main>
+<table><tr><th>Tool</th><th>Ask it when</th><th>Inputs</th><th>Writes?</th></tr>
+<tr><td><code>audit-handover</code></td><td>Before a shift change, or when someone asks if an issue can be handed over.</td><td><code>issueKey</code></td><td>No</td></tr>
+<tr><td><code>list-handover-risks</code></td><td>A shift lead asks what will hurt the next shift in a project.</td><td><code>projectKey</code>, optional <code>limit</code></td><td>No</td></tr>
+<tr><td><code>build-handover-packet</code></td><td>The incoming owner needs one document to read.</td><td><code>issueKey</code>, optional <code>incomingOwner</code></td><td>No</td></tr>
+<tr><td><code>post-handover-comment</code></td><td>The user explicitly wants the packet recorded on the issue.</td><td><code>issueKey</code>, optional <code>incomingOwner</code></td><td>Yes, one Jira comment</td></tr></table>
+
+<h2>What a reply looks like</h2>
+<pre>OPS-123 "Checkout latency spiking" - handover score 38/100 (NOT READY),
+owner Unassigned, status In Progress.
+- [critical] Nobody is assigned. The next shift inherits an
+  ownerless issue. Fix: assign the incoming owner before the
+  shift ends, not after.
+- [warning] The last comment, from Bimo, ends in a question
+  nobody answered. Fix: answer it, or say who can and by when.</pre>
+<p class="small">Example output from the scoring rules, shown to illustrate the format. It is not a live Jira site.</p>
+
+<h2>Permissions, stated plainly</h2>
+<p>The app asks for <code>read:jira-work</code> and <code>write:jira-work</code>. The write scope exists for exactly one thing, posting the packet comment. MCP handlers run as the app, which Atlassian recommends for third-party MCP clients, and they can only reach the site the app is installed on. The issue panel runs as the viewing user.</p>
+<p>A bundled <code>SKILL.md</code> tells an agent the order to call these in, and tells it never to invent an assignee, a runbook, or a next step to make a score look better.</p>
+</main><footer><p class="small"><a href="index.html">Back to ShiftLedger</a></p></footer></body></html>

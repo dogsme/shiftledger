@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install ShiftLedger</title><link rel="stylesheet" href="style.css"></head><body>
+<header><nav><a href="index.html">ShiftLedger</a><a href="tools.html">MCP tools</a><a href="install.html">Install</a></nav>
+<p class="kicker">Forge deploy, honestly labelled</p><h1>Install it on your Jira site</h1>
+<p class="lede">ShiftLedger is a Forge app. It is not on the Atlassian Marketplace yet, and this page will not pretend otherwise. Deploying it takes an Atlassian developer account and about fifteen minutes.</p></header>
+<main>
+<h2>Steps</h2>
+<pre>npm install -g @forge/cli@latest   # needs 13.3.0 or higher for rovo:mcp
+forge login
+cd shiftledger
+npm install
+npm test                            # scoring rules, no Atlassian account needed
+forge create --template blank       # or register this folder, then paste
+                                    # the app id into manifest.yml
+forge deploy
+forge install                       # choose Jira, enter your site URL</pre>
+<p>Then open any issue. The ShiftLedger panel sits in the issue view. To use the MCP tools, open Rovo in Jira, create an agent, and add the ShiftLedger tools under Connected apps. Third-party MCP clients connect with the app id from <code>manifest.yml</code>, following Atlassian's Rovo MCP connection steps.</p>
+<h2>For Codegeist judges</h2>
+<p>The installation link for judging is generated from the developer account that deploys the app, using Atlassian's "Start sharing your app" flow. It belongs in the Devpost submission, not on this page, because it is created per deployment. The submission includes the link and these steps.</p>
+<h2>What you need</h2>
+<p>Node 22 or 24, a Jira Cloud site you can install apps on, and Rovo activated on that site if you want the agent tools. The issue panel works without Rovo.</p>
+</main><footer><p class="small"><a href="index.html">Back to ShiftLedger</a></p></footer></body></html>
