@@ -1,0 +1,22 @@
+:root{--paper:#f6f1e3;--ink:#1c2430;--rule:#d8cdb2;--amber:#b45309;--red:#9f2d20;--green:#276749;--card:#fffdf4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif;
+background-image:repeating-linear-gradient(transparent,transparent 31px,var(--rule) 32px)}
+header,main,footer{max-width:920px;margin:auto;padding:24px 20px}
+nav{display:flex;gap:22px;flex-wrap:wrap;font:600 13px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:3px}
+.kicker{font:600 12px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-top:44px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.02;margin:10px 0 14px;font-weight:600}
+h2{font-size:30px;margin:44px 0 10px}h3{margin:0 0 6px}
+.lede{font-size:21px;max-width:680px}
+.stamp{display:inline-block;border:3px double var(--red);color:var(--red);padding:6px 14px;transform:rotate(-2deg);
+font:700 15px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,253,244,.7)}
+.card{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--amber);padding:18px 20px;margin:14px 0;box-shadow:2px 3px 0 rgba(28,36,48,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+code,pre{font-family:ui-monospace,SFMono-Regular,monospace;font-size:14px}
+pre{background:var(--ink);color:#f6f1e3;padding:16px;overflow:auto;border-radius:3px}
+label{display:block;padding:7px 0;cursor:pointer}
+.score{font:700 54px ui-monospace,monospace}
+button{background:var(--ink);color:var(--paper);border:0;padding:12px 20px;font:600 14px ui-monospace,monospace;cursor:pointer;letter-spacing:.06em}
+button:hover{background:var(--amber)}
+.small{font-size:14px;color:#5a5142}footer{border-top:1px solid var(--rule);margin-top:50px}
+table{width:100%;border-collapse:collapse;background:var(--card)}th,td{text-align:left;padding:10px;border:1px solid var(--rule);vertical-align:top}
