@@ -89,3 +89,5 @@ happens. See `SUBMISSION.md` for the exact remaining steps.
 
 Best regards,
 Icharu
+
+Product pages: https://dogsme.github.io/shiftledger/
