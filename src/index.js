@@ -1,4 +1,5 @@
-import Resolver from '@forge/resolver';
+import ResolverModule from '@forge/resolver';
+const Resolver = ResolverModule.default || ResolverModule;
 import api, { route } from '@forge/api';
 import { auditHandover, auditToText, buildPacket } from './core/handover.js';
 
