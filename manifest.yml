@@ -15,17 +15,22 @@ modules:
         - list-handover-risks
         - build-handover-packet
         - post-handover-comment
+  rovo:skill:
+    - key: shift-ledger-handover
+      source:
+        dir: skills/shift-ledger-handover
+      dependencies:
+        tools:
+          - audit-handover
+          - list-handover-risks
+          - build-handover-packet
+          - post-handover-comment
   action:
     - key: audit-handover
-      name: Audit handover readiness
       function: auditHandoverFn
       actionVerb: GET
       description: >
-        Use before an on-call shift change, or when someone asks whether a
-        Jira issue can be handed over. Scores one issue from 0 to 100 on
-        owner, staleness, blockers, unanswered questions, runbook link,
-        and whether a next step is written down. Returns the gaps and the
-        fix for each one. Read only.
+        Scores one Jira issue 0 to 100 for handover readiness: owner, staleness, blockers, unanswered questions, runbook, next step. Returns gaps and fixes. Read only.
       inputs:
         issueKey:
           title: Issue key
@@ -33,14 +38,10 @@ modules:
           required: true
           description: The Jira issue key, for example OPS-123.
     - key: list-handover-risks
-      name: List handover risks in a project
       function: listHandoverRisksFn
       actionVerb: GET
       description: >
-        Use when a shift lead asks what will hurt the next shift in a
-        project. Audits the open issues in one Jira project, worst
-        handover score first, so the team fixes ownership and stale
-        updates before people log off. Read only.
+        Audits open issues in one Jira project, worst handover score first, so ownership and stale updates get fixed before logoff. Read only.
       inputs:
         projectKey:
           title: Project key
@@ -53,14 +54,10 @@ modules:
           required: false
           description: Maximum issues to audit, 1 to 25. Defaults to 10.
     - key: build-handover-packet
-      name: Build a handover packet
       function: buildPacketFn
       actionVerb: GET
       description: >
-        Use when the incoming on-call owner needs one document to read.
-        Returns a markdown handover packet for one Jira issue with the
-        score, the gaps to fix, and a first-ten-minutes checklist.
-        Read only, nothing is posted.
+        Returns a markdown handover packet for one Jira issue: score, gaps to fix, first-ten-minutes checklist. Read only, nothing posted.
       inputs:
         issueKey:
           title: Issue key
@@ -73,14 +70,10 @@ modules:
           required: false
           description: Name of the person taking over, if known.
     - key: post-handover-comment
-      name: Post handover packet to the issue
       function: postHandoverFn
       actionVerb: CREATE
       description: >
-        Use only when the user explicitly asks to record the handover on
-        the issue itself. Posts the handover packet as a Jira comment so
-        the gaps and the incoming owner are on the record. This writes
-        to Jira.
+        Posts the handover packet as a Jira comment, only when the user explicitly asks to record it on the issue. This writes to Jira.
       inputs:
         issueKey:
           title: Issue key
@@ -123,5 +116,4 @@ app:
       - handover
       - jira
       - incident
-  # Replace with the app id forge create prints. Do not invent one.
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-YOUR-APP-ID
+  id: ari:cloud:ecosystem::app/1cd8b7b1-0f35-4b86-9d59-7589d1002001

@@ -1,1 +1,21 @@
-{"dependencies":{"@forge/api":"latest","@forge/bridge":"latest","@forge/react":"latest","@forge/resolver":"latest","react":"^18.3.1"},"description":"ShiftLedger - audit whether a Jira issue can survive an on-call handover. Forge app with a rovo:mcp server.","engines":{"node":">=22"},"name":"shiftledger","private":true,"scripts":{"check":"node --check src/index.js && node --check src/core/handover.js && node --test test/handover.test.js","test":"node --test test/handover.test.js"},"type":"module","version":"1.0.0"}
+{
+  "dependencies": {
+    "@forge/api": "8.6.0",
+    "@forge/bridge": "7.5.0",
+    "@forge/react": "12.6.1",
+    "@forge/resolver": "2.0.2",
+    "react": "18.3.1"
+  },
+  "description": "ShiftLedger - audit whether a Jira issue can survive an on-call handover. Forge app with a rovo:mcp server.",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "shiftledger",
+  "private": true,
+  "scripts": {
+    "check": "node --check src/index.js && node --check src/core/handover.js && node --test test/handover.test.js",
+    "test": "node --test test/handover.test.js"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
